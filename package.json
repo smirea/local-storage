@@ -1,6 +1,6 @@
 {
   "name": "@stefan.inc/local-storage",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Typed, namespaced localStorage with automatic ?DEBUG_ID= tab isolation, graceful fallback, and React & Svelte 5 bindings.",
   "keywords": [
     "localstorage",
