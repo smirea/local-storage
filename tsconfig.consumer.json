@@ -1,0 +1,15 @@
+{
+  // The package ships source, so a consumer's compiler checks it under its own settings. Check every entry point
+  // under the strictest compiler flags so no consumer hits type errors inside the package.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  },
+  "include": ["src/index.ts", "src/react.ts", "src/svelte.ts"]
+}

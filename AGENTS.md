@@ -1,16 +1,15 @@
-# Stack
+# What this is
 
-- Runtime: Bun
-- Language: TypeScript
-- Linting: Oxlint
-- Git Hooks: Lefthook
+`@stefan.inc/local-storage`: typed, namespaced browser storage with automatic `?DEBUG_ID=` tab isolation, in-memory fallback when `localStorage` is unavailable or throws, cross-tab sync, and React + Svelte 5 bindings.
 
-# Checks and tests
+- Zero runtime dependencies. Ships TypeScript source with no build step.
+- `src/debug-id.ts`: URL/search `?DEBUG_ID=` / `?debug_id=` extraction (including relative `returnTo`), `preserveDebugId`, and `debugNamespace`.
+- `src/storage.ts`: `LocalStorage` class, `createLocalStorage`, and `.storage()` (namespaced Web `Storage` adapter for libraries like `@stefan.inc/game-networking`).
+- `src/react.ts`: `@stefan.inc/local-storage/react` (`useStorageValue`, `createReactLocalStorage`).
+- `src/svelte.ts`: `@stefan.inc/local-storage/svelte` (`storageRef`, `reactiveStorage`, `createSvelteLocalStorage`, built on Svelte 5's `createSubscriber` from `svelte/reactivity` so it is pure `.ts`).
 
-- `bun run lint`, `bun run typecheck`, and `bun run test` each finish in seconds. The pre-commit hook runs all three in parallel: lint fixes on the staged files, then the type check and the whole test suite. CI runs them again with `build`, one parallel job each. `.github/CI.md` has the details.
-- Read the `tests` skill before adding, changing, or fixing a test. Tests are `*.test.ts` files beside the code they cover and run in-process under `bun test`, with no browser, server, or network. Logic worth testing lives in a plain module that imports no framework, so a test can call it directly.
-- A new check is a package script first. Add it to the hook only if it finishes in seconds, and to CI as its own entry in the `task` matrix.
+# Checks and releases
 
-# README
-
-- `README.md` starts as the scaffold's placeholder. Once the project takes shape, rewrite it for this project and keep it short.
+- `bun run lint:ci`, `bun run typecheck` (includes strict `tsconfig.consumer.json` over all three entry points), `bun run test`, and `bun run package`.
+- Tests follow the `tests` skill: logic and contract rules only, in-process in milliseconds.
+- Changesets drive npm releases on push to `master` via `.github/workflows/release.yml` (trusted publishing).
