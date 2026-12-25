@@ -1,5 +1,11 @@
 # @stefan.inc/local-storage
 
+## 0.1.1
+
+### Patch Changes
+
+- c70250e: Internal cleanup: `reset` and `clearAll` share one restore-defaults step. No API change.
+
 ## 0.1.0
 
 ### Minor Changes
