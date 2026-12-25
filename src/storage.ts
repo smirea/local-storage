@@ -239,21 +239,17 @@ export class LocalStorage<T extends object = Record<string, unknown>> {
   reset(): void {
     const previous = this.ownKeys();
     for (const key of previous) this.removeRaw(this.keyName(key));
-    const defaults = this.getDefaults();
-    const diff: Partial<T> = {};
-    for (const key of previous) diff[key] = undefined;
-    for (const [key, value] of Object.entries(defaults) as Array<[keyof T, T[keyof T] | undefined]>) {
-      if (value !== undefined) {
-        this.writeRaw(this.keyName(key), JSON.stringify(value));
-        diff[key] = value;
-      }
-    }
-    this.triggerChange(diff);
+    this.restoreDefaults(previous);
   }
 
   clearAll(): void {
     const previous = this.ownKeys();
     for (const key of this.allStoreKeys()) this.removeRaw(key);
+    this.restoreDefaults(previous);
+  }
+
+  /** Writes the defaults back over removed keys and reports both in one change. */
+  private restoreDefaults(previous: Array<keyof T>): void {
     const defaults = this.getDefaults();
     const diff: Partial<T> = {};
     for (const key of previous) diff[key] = undefined;
